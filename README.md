@@ -68,14 +68,14 @@ Keterangan:
 
 # Praktikum 2 - The Knight's Tour
 
-Program Python untuk mencari rute **Knight's Tour**: bidak kuda diletakkan di sebuah kotak, lalu berjalan dengan gerakan kuda sampai mengunjungi **semua kotak papan tepat satu kali**.
+Program untuk mencari rute **Knight's Tour**: bidak kuda diletakkan di sebuah kotak, lalu berjalan dengan gerakan kuda (letter L) sampai mengunjungi **semua kotak papan tepat satu kali**.
 
 Ada dua jenis tour yang bisa dipilih:
 
 | Jenis | Aturan |
 |---|---|
-| **Open tour** | Kuda boleh berhenti di kotak mana saja. |
-| **Closed tour** | Kuda berhenti di kotak yang *menyerang* (bisa melompat ke) kotak awal, sehingga rutenya membentuk lingkaran tertutup. |
+| **Open tour** | Kuda mengakhiri perjalanan di sembarang kotak |
+| **Closed tour** | Kuda mengakhiri perjalanan pada *attacking square*. |
 
 Hasilnya ditampilkan sebagai papan bernomor, daftar rute, animasi di terminal, dan gambar rute berformat SVG.
 
@@ -83,15 +83,16 @@ Hasilnya ditampilkan sebagai papan bernomor, daftar rute, animasi di terminal, d
 
 ## Cara Menjalankan
 
-Buka terminal di folder tempat file berada, lalu jalankan:
+Menggunakan Python 3.6 ke atas, tanpa library tambahan.
 
 ```bash
-py knights_tour.py
+python knights_tour.py
 ```
+*Di windows bisa juga menggunakan `py knights_tour.py`.*
 
 ## Alur Penggunaan
 
-Setelah program jalan, menu utama muncul:
+Setelah program berjalan, menu utama muncul:
 
 ```
 ------ The Knight's Tour ------
@@ -114,7 +115,7 @@ Ukuran papan (4-12):
 ```
 
 - Ketik angka **4 sampai 12**, misalnya `6` untuk papan 6×6.
-- Kosongkan (langsung Enter) untuk memakai ukuran standar **8×8**.
+- Kosongkan (langsung Enter) untuk memakai ukuran sesuai soal **8×8**.
 
 ### Langkah 2: Kotak awal
 
@@ -135,17 +136,7 @@ Contoh pada papan 8×8 (rentang valid `0-7`):
 | `7,7` | pojok kanan bawah |
 | `3,4` | baris ke-4 dari atas, kolom ke-5 dari kiri |
 
-Pemisahnya boleh koma atau spasi, jadi `3,4` dan `3 4` sama saja. 
-
-```
-        kolom 0  1  2  3  4  5  6  7
-baris 0    [0,0]                [0,7]
-      1
-      2
-      3             [3,4]
-      ...
-      7    [7,0]                [7,7]
-```
+Pemisahnya boleh koma atau spasi, jadi `3,4` dan `3 4`.
 
 ### Langkah 3: Jenis tour
 
@@ -164,7 +155,7 @@ Program mencari rute, lalu menampilkan hasilnya. Setelah itu ada tiga pertanyaan
 2. **Simpan gambar rute (.svg)?** Menyimpan gambar papan dengan garis rute.
 3. **Buka gambar di browser?** Muncul jika gambar disimpan. Gambar langsung terbuka di browser.
 
-Setelah selesai, program kembali ke menu utama sehingga kamu bisa mencoba tour lain.
+Setelah selesai, program kembali ke menu utama sehingga bisa mencoba tour lain.
 
 ---
 
@@ -178,25 +169,27 @@ Papan digambar ulang di tempat yang sama pada setiap langkah, sehingga kuda terl
 
 ## Gambar SVG
 
-Gambar disimpan di **folder tempat kamu menjalankan program**, dengan nama:
+Gambar disimpan di folder yang sama untuk menjalankan program, dengan nama:
 
 ```
-tour_<ukuran>x<ukuran>_<open|closed>.svg      contoh: tour_8x8_closed.svg
+tour_<ukuran>x<ukuran>_<open|closed>.svg
+
+contoh: tour_8x8_closed.svg
 ```
 
-Isinya papan catur dengan garis rute biru, nomor urut di tiap kotak, titik **hijau** di kotak awal, dan titik **merah** di kotak akhir. Pada closed tour ada garis putus-putus dari kotak akhir kembali ke kotak awal. File `.svg` bisa dibuka dengan browser apa pun.
+Berisi papan catur dengan garis rute, nomor urut di setiap kotak, titik **hijau** di kotak awal, dan titik **merah** di kotak akhir. Pada closed tour ada garis putus-putus dari kotak akhir kembali ke kotak awal. File `.svg` bisa dibuka dengan browser apa pun.
 
 Jika menyimpan dengan ukuran dan jenis yang sama, file lama akan **tertimpa**.
 
 ---
 
-## Cara Kerja Singkat
+## Alur Program 
 
 Program memakai **backtracking** dengan **heuristik Warnsdorff**:
 
 1. Dari kotak sekarang, hitung kotak tujuan yang mungkin dari 8 lompatan kuda.
-2. **Urutkan** kandidat berdasarkan jumlah kotak lanjutan yang tersisa (paling sedikit dicoba duluan). Ini aturan Warnsdorff, supaya kotak yang sulit dijangkau tidak tertinggal di akhir.
-3. Coba satu kandidat. Jika buntu, **mundur** dan coba kandidat lain (backtracking).
-4. Open tour berhasil saat semua kotak terisi. Closed tour berhasil jika, setelah semua kotak terisi, kotak terakhir menyerang kotak awal.
+2. **Urutkan** kandidat berdasarkan jumlah kotak lanjutan yang tersisa (paling sedikit dicoba duluan). Sesuai dengan aturan Warnsdorff, agar kotak yang sulit dijangkau tidak tertinggal di akhir.
+3. Coba satu kandidat. Jika buntu, **mundur** dan coba kandidat lain (*backtracking*).
+4. Open tour berhasil saat semua kotak terisi. Closed tour berhasil jika setelah semua kotak terisi, kotak terakhir menyerang kotak awal.
 
-Untuk closed tour, program mencari satu siklus lalu **memutar** daftar rutenya agar dimulai dari kotak awal pilihanmu, karena siklus boleh dimulai dari kotak mana saja.
+Untuk closed tour, program mencari satu siklus lalu **memutar** daftar rutenya agar dimulai dari kotak awal pilihan, karena siklus boleh dimulai dari kotak mana saja.
