@@ -1,3 +1,71 @@
+# Praktikum 1 - Largest Monotonically Increasing Subsequence (LMIS) dengan Tree
+
+Program mencari subsequence naik terpanjang dari sebuah deret bilangan bulat. Urutan elemen harus sesuai deret asal, tetapi posisinya tidak harus bersebelahan.
+
+## Cara menjalankan
+
+Butuh Python 3.6 ke atas, tanpa library tambahan.
+
+```
+python lmis.py
+```
+
+## Cara penggunaan
+
+1. Pilih menu dengan mengetik angka 1 sampai 5.
+
+   | Menu | Fungsi |
+   |---|---|
+   | 1 | Mengetik deret sendiri |
+   | 2 | Memakai contoh slide: `4, 1, 13, 7, 0, 2, 8, 11, 3` |
+   | 3 | Membuat deret acak (8 angka, nilai 0 sampai 20) |
+   | 4 | Mengganti mode ketat (`>`) atau tidak ketat (`>=`) |
+   | 5 | Keluar |
+
+2. Jika tree berisi paling banyak 80 node, program bertanya apakah tree ingin ditampilkan. Ketik `y` untuk ya.
+3. Hasil ditampilkan, lalu program kembali ke menu.
+
+## Input
+
+Masukkan bilangan bulat yang dipisah spasi atau koma, misalnya `4 1 13 7` atau `4, 1, 13, 7`. Angka negatif juga bisa. Kalau input kosong atau ada hurufnya, program akan memberi pesan error dan kembali ke menu.
+ 
+Ada dua mode:
+ 
+- **Ketat (`>`)**: angka berikutnya harus lebih besar. Deret `2 2 3` hasilnya `[2, 3]`.
+- **Tidak ketat (`>=`)**: angka berikutnya boleh sama. Deret `2 2 3` hasilnya `[2, 2, 3]`.
+
+## Alur program
+
+1. Program membuat root kosong sebagai titik awal.
+2. Setiap angka dijadikan node. Anaknya adalah angka-angka setelahnya yang nilainya lebih besar (atau sama, kalau modenya tidak ketat).
+3. Semua jalur dari root sampai ujung tree dicek satu per satu. Jalur terpanjang adalah jawabannya.
+4. Panjang jawaban dicek lagi dengan cara lain, yaitu Dynamic Programming (DP).
+5. Kalau tree terlalu besar (lebih dari 5000 node atau terlalu dalam), program langsung memakai DP.
+
+## Output
+
+Contoh untuk menu 2 (tree tidak ditampilkan):
+
+```
+Deret input : [4, 1, 13, 7, 0, 2, 8, 11, 3]
+Jumlah node pada tree: 48
+Tampilkan tree? (y/n): n
+
+Panjang LMIS : 4
+Jumlah solusi: 4
+  Solusi 1: [4, 7, 8, 11]
+  Solusi 2: [1, 7, 8, 11]
+  Solusi 3: [1, 2, 8, 11]
+  Solusi 4: [0, 2, 8, 11]
+Verifikasi DP: 4 (cocok)
+```
+
+Keterangan:
+
+- Jumlah node tidak menghitung root.
+- Solusi dengan isi angka yang sama hanya ditampilkan sekali.
+- Jika tree terlalu besar, hanya satu solusi yang ditampilkan.
+
 # Praktikum 2 - The Knight's Tour
 
 Program Python untuk mencari rute **Knight's Tour**: bidak kuda diletakkan di sebuah kotak, lalu berjalan dengan gerakan kuda sampai mengunjungi **semua kotak papan tepat satu kali**.
